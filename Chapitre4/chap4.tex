@@ -1,8 +1,64 @@
-%****************************************************************************
-%					   	     Début du chapitre
-%****************************************************************************
-\chapter{\scshape{Implémentation}}\thispagestyle{empty}
+\chapter{Implémentation}
+\label{chap:implementation}
 
-
-\newpage
 \section*{Introduction}
+
+Annoncez en quelques lignes le contenu du chapitre.
+
+\section{Environnement technique}
+
+Le \autoref{tab:outils} liste les outils utilisés. Indiquez leur version : le
+lecteur doit pouvoir reproduire votre environnement.
+
+\begin{table}[htbp]
+  \centering\sffamily\small
+  \caption{Outils de développement}
+  \label{tab:outils}
+  \begin{tabularx}{\linewidth}{@{}llX@{}}
+    \toprule
+    \textbf{Rôle} & \textbf{Outil} & \textbf{Raison du choix} \\
+    \midrule
+    Langage            & Nom et version & À compléter \\
+    Base de données    & Nom et version & À compléter \\
+    Gestion de version & Git            & Historique et travail à plusieurs \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Extraits de code}
+
+\begin{conseil}
+  Ne montrez que les passages qui méritent une explication, vingt lignes au plus.
+  Le reste va en annexe ou dans le dépôt Git.
+\end{conseil}
+
+Le \autoref{lst:service} montre comment le service refuse un doublon.
+
+\begin{lstlisting}[language=Java,caption={Création d'un produit},label={lst:service}]
+/** Enregistre un produit après avoir vérifié l'unicité de sa référence. */
+public Produit creer(Produit produit) {
+    if (depot.existeParReference(produit.getReference())) {
+        throw new DoublonException("Référence déjà utilisée");
+    }
+    return depot.enregistrer(produit);
+}
+\end{lstlisting}
+
+\section{Interfaces}
+
+La \autoref{fig:capture} présente l'écran d'accueil.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.85\linewidth]{capture-exemple}
+  \caption{Écran d'accueil de l'application}
+  \label{fig:capture}
+\end{figure}
+
+\section{Tests}
+
+Décrivez les tests réalisés et leurs résultats, y compris les limites constatées.
+
+\section*{Conclusion}
+
+Résumez ce qui a été réalisé.

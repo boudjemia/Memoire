@@ -1,11 +1,58 @@
-%****************************************************************************
-%					   	     Début du chapitre
-%****************************************************************************
-\chapter{\scshape{Étude de l'existant}]
-\thispagestyle{empty}
+\chapter{Étude de l'existant}
+\label{chap:existant}
 
-\newpage
 \section*{Introduction}
-\nomenclature{$ASR$}{Administration et Sécurité des réseaux}
 
-\paragraph{}
+Annoncez en quelques lignes le contenu du chapitre.
+
+\section{Description de l'existant}
+
+Décrivez les processus et les outils en place : qui fait quoi, avec quel outil,
+et à quelle fréquence.
+
+\section{Critique de l'existant}
+
+\begin{conseil}
+  Appuyez chaque critique sur un fait : une durée mesurée, un nombre d'erreurs,
+  un extrait d'entretien. Pour un tableau, la légende se place au-dessus.
+\end{conseil}
+
+Le \autoref{tab:comparaison} compare les solutions envisagées.
+
+\begin{table}[htbp]
+  \centering\sffamily\small
+  \caption{Comparaison des solutions envisagées}
+  \label{tab:comparaison}
+  \begin{tabularx}{\linewidth}{@{}Xccc@{}}
+    \toprule
+    \textbf{Critère} & \textbf{Existant} & \textbf{Solution A} & \textbf{Solution B} \\
+    \midrule
+    Accès à distance           & Non    & Oui    & Oui \\
+    Plusieurs utilisateurs     & Non    & Limité & Oui \\
+    Coût de la première année  & ---    & Élevé  & Modéré \\
+    Hébergement sur place      & Oui    & Non    & Oui \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Spécification des besoins}
+
+\subsection{Besoins fonctionnels}
+
+\begin{itemize}
+  \item S'authentifier et gérer son profil.
+  \item Rechercher, créer, modifier et supprimer un enregistrement.
+  \item Produire un état récapitulatif.
+\end{itemize}
+
+\subsection{Besoins non fonctionnels}
+
+\begin{itemize}
+  \item \textbf{Performance} : fixez un seuil mesurable, par exemple un temps de
+        réponse maximal.
+  \item \textbf{Sécurité} : précisez les rôles et les droits.
+\end{itemize}
+
+\section*{Conclusion}
+
+Résumez les besoins retenus et annoncez la conception.

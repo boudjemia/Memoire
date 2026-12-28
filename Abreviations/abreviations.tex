@@ -1,0 +1,37 @@
+%****************************************************************************
+%   Abréviations
+%
+%   Dans le texte, écrivez \ac{gl} :
+%     - la première fois, LaTeX affiche « génie logiciel (GL) » ;
+%     - ensuite, seulement « GL ».
+%   \acp{gl} met au pluriel, \acl{gl} force la forme longue, \acs{gl} la courte.
+%
+%   Seules les abréviations utilisées apparaissent dans la liste.
+%****************************************************************************
+
+\DeclareAcronym{api}{
+  short = API,
+  long  = interface de programmation d'application,
+  foreign = application programming interface,
+  foreign-babel = english,
+}
+\DeclareAcronym{asr}{
+  short = ASR,
+  long  = administration et sécurité des réseaux,
+}
+\DeclareAcronym{gl}{
+  short = GL,
+  long  = génie logiciel,
+}
+\DeclareAcronym{sgbd}{
+  short = SGBD,
+  long  = système de gestion de base de données,
+  short-plural = {},
+  long-plural-form = systèmes de gestion de bases de données,
+}
+\DeclareAcronym{uml}{
+  short = UML,
+  long  = langage de modélisation unifié,
+  foreign = Unified Modeling Language,
+  foreign-babel = english,
+}

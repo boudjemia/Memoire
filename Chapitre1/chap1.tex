@@ -1,12 +1,42 @@
+\chapter{Présentation de l'organisme d'accueil}
+\label{chap:organisme}
 
-%****************************************************************************
-%					   	     Début du chapitre
-%****************************************************************************
-
-\chapter{\scshape{Présentation de l'organisme d'accueil}}
-\thispagestyle{empty}
-
-
-\newpage
 \section*{Introduction}
-\nomenclature{$GL$}{Génie logiciel}
+
+Annoncez en quelques lignes le contenu du chapitre.
+
+\section{Historique et missions}
+
+\begin{conseil}
+  Restez bref : le jury veut comprendre le contexte du projet, pas lire la
+  plaquette de l'entreprise. Citez la source de chaque chiffre.
+\end{conseil}
+
+Présentez l'activité de l'organisme, sa taille et ses missions principales.
+
+\section{Organisation}
+
+La \autoref{fig:organigramme} situe le service d'accueil dans l'organisme.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[node distance=1.3cm and .8cm]
+    \node[UB/bloc] (dir) {Direction générale};
+    \node[UB/fort,below=of dir] (info) {Service informatique\\\footnotesize accueil du stage};
+    \node[UB/bloc,left=of info] (rh) {Ressources\\humaines};
+    \node[UB/bloc,right=of info] (com) {Service\\commercial};
+    \foreach \n in {rh,info,com}
+      \draw[UBbleu,semithick] (dir.south) -- ++(0,-.6) -| (\n.north);
+  \end{tikzpicture}
+  \caption{Organigramme de l'organisme d'accueil}
+  \label{fig:organigramme}
+\end{figure}
+
+\section{Service d'accueil}
+
+Décrivez l'équipe, son rôle et votre place dans celle-ci. Si le service couvre
+aussi l'\ac{asr}, précisez le périmètre de votre projet.
+
+\section*{Conclusion}
+
+Résumez l'essentiel et annoncez le chapitre suivant.

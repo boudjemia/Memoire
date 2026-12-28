@@ -1,9 +1,55 @@
-%****************************************************************************
-%					   	     Début du chapitre
-%****************************************************************************
-\chapter{\scshape{Conception et réalisation}]
-\thispagestyle{empty}
+\chapter{Conception et réalisation}
+\label{chap:conception}
 
-
-\newpage
 \section*{Introduction}
+
+Annoncez en quelques lignes le contenu du chapitre.
+
+\section{Démarche}
+
+\begin{conseil}
+  Justifiez vos choix au lieu de recopier la théorie. Une citation s'écrit
+  \texttt{\textbackslash cite\{roques2008\}} ; regroupez-les avec une virgule.
+\end{conseil}
+
+Présentez la démarche suivie, par exemple un cycle en cascade~\cite{royce1970}, et
+la notation retenue. La modélisation s'appuie ici sur l'\ac{uml}~\cite{omg2017},
+présenté dans plusieurs ouvrages en
+français~\cite{gabay2008,kettani1998,roques2008,roquesvallee2007} et dans des cours
+en ligne~\cite{audibert}.
+
+\section{Architecture}
+
+L'application est découpée en modules indépendants~\cite{parnas1972}. Le client
+appelle une \ac{api} de type REST~\cite{fielding2000}, seule à accéder au
+\ac{sgbd} (\autoref{fig:architecture}).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[node distance=2.3cm]
+    \node[UB/bloc] (web) {Client web\\\footnotesize navigateur};
+    \node[UB/fort,right=of web] (api) {API REST\\\footnotesize logique métier};
+    \node[UB/bloc,right=of api] (db) {SGBD\\\footnotesize données};
+    \draw[UB/lien,{Stealth[length=2.4mm]}-{Stealth[length=2.4mm]}]
+      (web) -- node[above,UB/note] {HTTPS} node[below,UB/note] {JSON} (api);
+    \draw[UB/lien,{Stealth[length=2.4mm]}-{Stealth[length=2.4mm]}]
+      (api) -- node[above,UB/note] {SQL} (db);
+  \end{tikzpicture}
+  \caption{Architecture en trois niveaux de l'application}
+  \label{fig:architecture}
+\end{figure}
+
+\section{Modèle de données}
+
+Insérez votre diagramme de classes, puis expliquez les associations importantes.
+Une formule se numérote et se cite comme une figure : l'\autoref{eq:moyenne} donne
+le temps de réponse moyen $\bar{t}$ sur $n$ requêtes.
+
+\begin{equation}
+  \bar{t} = \frac{1}{n} \sum_{i=1}^{n} t_i
+  \label{eq:moyenne}
+\end{equation}
+
+\section*{Conclusion}
+
+Résumez les choix de conception et annoncez l'implémentation.

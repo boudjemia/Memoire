@@ -1,13 +1,14 @@
+\chapter{Script de création de la base}
+\label{ann:script}
 
+Chaque annexe est un chapitre : ajoutez un \texttt{\textbackslash chapter} par
+annexe, elles se numérotent A, B, C. Pensez à y renvoyer depuis le texte.
 
-\chapter{Annexe}
-\thispagestyle{empty}
-\graphicspath{{Annexe1/figures/}}
-%==========================================================================
-
-%    Annexe
-
-%===========================================================================
-
-\newpage
-\section{Annexe A}
+\begin{lstlisting}[language=SQL,caption={Table des produits},label={lst:sql}]
+CREATE TABLE produit (
+    id        INTEGER PRIMARY KEY,
+    reference VARCHAR(20) NOT NULL UNIQUE,  -- référence affichée à l'écran
+    libelle   VARCHAR(120) NOT NULL,
+    quantite  INTEGER NOT NULL DEFAULT 0 CHECK (quantite >= 0)
+);
+\end{lstlisting}
